@@ -1,4 +1,5 @@
 import { CHECKOUT_LINKS } from './checkout';
+import Logo from './Logo';
 import React, { useState, useEffect, useRef, useCallback } from 'react';
 import { ArrowLeft, ArrowRight, Sparkles, Flower2, Ribbon, MoveUpRight, ZoomIn, X, Minus, Plus, ShoppingBag } from 'lucide-react';
 
@@ -9,6 +10,14 @@ export const BRAND = "Pearl's Candy Crush Corner";
 interface Product { src: string; name: string; bg: string; panel: string; swatch: string; }
 const IMAGES: Product[] = [];
 const COUNT = IMAGES.length;
+
+const FLAVOURS: [string, string][] = [
+  ['Raspberry', 'var(--pink)'],
+  ['Orange', 'var(--orange)'],
+  ['Pineapple', 'var(--pineapple)'],
+  ['Blueberry', 'var(--blueberry)'],
+  ['Cream Soda', 'var(--cream-soda)'],
+];
 
 const productSlug = (item: Product) => item.name.toLowerCase().replaceAll(' ', '-');
 const productFromHash = () => IMAGES.findIndex(item => window.location.hash === `#/products/${productSlug(item)}`);
@@ -338,9 +347,15 @@ export default function App() {
   if (COUNT === 0) {
     return (
       <main className="coming-soon">
-        <p>Something sweet is on its way</p>
-        <h1>{BRAND}</h1>
-        <span>Opening soon</span>
+        <header className="cs-top"><Logo className="cs-logo" /></header>
+        <section className="cs-band">
+          <h1>Something sweet<br />is coming</h1>
+          <p><span>Mix your own flavours!</span></p>
+          <ul className="cs-flavours" aria-label="Flavours">
+            {FLAVOURS.map(([name, colour]) => <li key={name}><i style={{ '--dot': colour } as React.CSSProperties} />{name}</li>)}
+          </ul>
+        </section>
+        <footer className="cs-footer">Support Small Business</footer>
       </main>
     );
   }
@@ -433,7 +448,7 @@ export default function App() {
       style={{
         backgroundColor: IMAGES[activeIndex].bg,
         transition: 'background-color 650ms cubic-bezier(0.4, 0, 0.2, 1)',
-        fontFamily: "'Inter', sans-serif",
+        fontFamily: "'Barlow Semi Condensed', sans-serif",
       }}
     >
       <div
